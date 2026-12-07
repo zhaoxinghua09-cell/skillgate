@@ -1585,6 +1585,23 @@ def print_terminal_report(result: ScanResult, fail_under: int = None):
     return exit_code
 
 
+def _tool_version() -> str:
+    """装的哪个版本就说哪个版本；源码直跑时如实说 source-run。
+
+    此前这里写死 "0.2.0"，与发布版本无关，等于在 SARIF 里留了个假版本号。
+    """
+    try:
+        from . import __version__ as _pkg_version
+        return _pkg_version
+    except Exception:
+        pass
+    try:
+        from importlib.metadata import version as _v
+        return _v("lgd-skillgate")
+    except Exception:
+        return "source-run"
+
+
 def generate_sarif(result: ScanResult) -> str:
     """Generate SARIF 2.1.0 output for GitHub Code Scanning."""
     # Map our severities to SARIF levels
@@ -1601,14 +1618,18 @@ def generate_sarif(result: ScanResult) -> str:
     for f in result.findings:
         rule_id = f"skillgate/{f.category}"
         if rule_id not in rules:
+            tags = ["security"]
+            tags.extend(owasp_for(f.category))
             rules[rule_id] = {
                 "id": rule_id,
                 "name": f.category,
                 "shortDescription": {"text": f.message},
                 "fullDescription": {"text": f.message},
                 "defaultConfiguration": {"level": severity_map.get(f.severity, "warning")},
+                "properties": {"tags": tags},
             }
 
+        _mapped = owasp_for(f.category)
         sarif_results.append({
             "ruleId": rule_id,
             "level": severity_map.get(f.severity, "warning"),
@@ -1618,7 +1639,8 @@ def generate_sarif(result: ScanResult) -> str:
                     "artifactLocation": {"uri": f.file},
                     "region": {"startLine": f.line or 1}
                 }
-            }]
+            }],
+            "properties": {"skillgate": {"rule_id": f.rule_id, "owasp": list(_mapped)}}
         })
 
     sarif = {
@@ -1628,8 +1650,8 @@ def generate_sarif(result: ScanResult) -> str:
             "tool": {
                 "driver": {
                     "name": "SkillGate",
-                    "version": "0.2.0",
-                    "informationUri": "https://github.com/your-org/skillgate",
+                    "version": _tool_version(),
+                    "informationUri": "https://github.com/zhaoxinghua09-cell/skillgate",
                     "rules": list(rules.values())
                 }
             },
