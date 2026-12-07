@@ -1,7 +1,3 @@
-<!-- SCORECARD-SCORE -->**OpenSSF Scorecard: 5.4/10**<!-- /SCORECARD-SCORE -->
-
-<!-- LGD-SCORE -->**LGD Trust Score: 97/100**<!-- /LGD-SCORE -->
-
 <div align="center">
 
 # 🛡️ SkillGate
@@ -49,6 +45,12 @@ Open-source security scanner + capability evaluator + continuous monitoring for 
 [Features](#-features) · [Quick Start](#-quick-start) · [Documentation](docs/) · [Rule Writing](docs/rules.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
+
+> **Name note.** This project ships on PyPI as `lgd-skillgate`
+> (`pip install lgd-skillgate`). The bare name `skillgate` on PyPI belongs to an
+> unrelated CLI tool, so searching for "skillgate" there will not find this
+> repository. The GitHub repository name and the PyPI distribution name are
+> different; the tool, the rules, and the reports are the same.
 
 ---
 
