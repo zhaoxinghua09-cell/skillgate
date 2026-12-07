@@ -1781,6 +1781,12 @@ def generate_fix_suggestions(result: ScanResult) -> list[str]:
 
 def main():
     ap = argparse.ArgumentParser(description="SkillGate — Skill 安全与质量扫描门禁")
+    ap.add_argument(
+        "--version",
+        action="version",
+        version="skillgate %s (rules %s)" % (_tool_version(), "v3.2.0"),
+        help="打印版本号与规则版本后退出",
+    )
     sub = ap.add_subparsers(dest="command")
 
     scan_parser = sub.add_parser("scan", help="扫描一个 skill 目录")
