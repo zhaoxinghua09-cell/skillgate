@@ -60,7 +60,7 @@ def run(query: str) -> str:
                 result = subprocess.run(
                     [sys.executable, "skillgate.py", "scan", "."],
                     capture_output=True,
-                    text=True,
+                    text=True, encoding="utf-8", errors="replace",
                     cwd=str(Path(__file__).parent)
                 )
                 # 提取 Trust Score
@@ -78,7 +78,7 @@ def run(query: str) -> str:
                 result = subprocess.run(
                     [sys.executable, str(script), "check", "SKILL.md"],
                     capture_output=True,
-                    text=True,
+                    text=True, encoding="utf-8", errors="replace",
                     cwd=skill.path
                 )
                 if result.returncode == 0:

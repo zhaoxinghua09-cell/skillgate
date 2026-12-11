@@ -23,7 +23,7 @@ def run_step(name: str, cmd: str) -> bool:
     print(f"{'='*60}")
 
     start = datetime.now()
-    result = subprocess.run(cmd, shell=True, capture_output=True, text=True)  # skillgate: ignore: internal CI runner with fixed commands (reviewed)
+    result = subprocess.run(cmd, shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace")  # skillgate: ignore: internal CI runner with fixed commands (reviewed)
     elapsed = (datetime.now() - start).total_seconds()
 
     print(result.stdout)

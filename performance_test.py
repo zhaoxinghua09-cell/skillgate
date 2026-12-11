@@ -27,7 +27,7 @@ def test_scan_performance() -> dict:
         [sys.executable, "skillgate.py", "scan", "."],
         cwd=str(project_root),
         capture_output=True,
-        text=True
+        text=True, encoding="utf-8", errors="replace"
     )
 
     duration = time.time() - start_time

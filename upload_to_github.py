@@ -16,7 +16,7 @@ LOCAL_DIR = Path(".")
 
 # 获取 token
 def get_token():
-    result = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True)
+    result = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     return result.stdout.strip()
 
 # 上传单个文件
