@@ -105,7 +105,7 @@ def run_chain(filepath: str, device_class: str = "3") -> dict:
             result = subprocess.run(
                 [sys.executable, str(script_path), filepath],
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8", errors="replace",
                 timeout=30
             )
 

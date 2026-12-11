@@ -321,11 +321,11 @@ def _git_meta(root: Path) -> dict:
     meta = {"repo": "", "commit": ""}
     try:
         commit = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True
+            ["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, encoding="utf-8", errors="replace"
         ).stdout.strip()
         url = subprocess.run(
             ["git", "-C", str(root), "config", "--get", "remote.origin.url"],
-            capture_output=True, text=True,
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
         ).stdout.strip()
         meta["commit"] = commit
         if url:
@@ -577,7 +577,7 @@ def cmd_selftest(root: Path) -> int:
         target.write_bytes(orig[:-1] + bytes([orig[-1] ^ 0x01]))
         rc1 = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), "verify", "--root", str(work)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding="utf-8", errors="replace"
         ).returncode
         if rc1 == 0:
             print("::error::negative control failed: a mutated byte still verified clean")
@@ -588,7 +588,7 @@ def cmd_selftest(root: Path) -> int:
         target.write_bytes(orig)
         rc2 = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), "verify", "--root", str(work)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding="utf-8", errors="replace"
         ).returncode
         if rc2 != 0:
             print("::error::positive control failed: restored tree does not verify")
@@ -623,7 +623,7 @@ def cmd_selftest(root: Path) -> int:
         _write_lf(lock_path, json.dumps(rolled, indent=2, sort_keys=True))
         rc3 = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), "verify", "--root", str(work)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding="utf-8", errors="replace"
         ).returncode
         if rc3 == 0:
             print("::error::rollback control failed: a rolled-back lockfile still verified clean")
@@ -636,7 +636,7 @@ def cmd_selftest(root: Path) -> int:
             lock_path.write_bytes(cur_bytes + b"\n")
             rc4 = subprocess.run(
                 [sys.executable, str(Path(__file__).resolve()), "verify", "--root", str(work)],
-                capture_output=True, text=True
+                capture_output=True, text=True, encoding="utf-8", errors="replace"
             )
             if rc4.returncode == 0:
                 print("::error::signature control failed: an unsigned edit still verified clean")
@@ -653,7 +653,7 @@ def cmd_selftest(root: Path) -> int:
                 _write_lf(ledger_path, "\n".join(lines[:-1]) + "\n")
                 rc5 = subprocess.run(
                     [sys.executable, str(Path(__file__).resolve()), "verify", "--root", str(work)],
-                    capture_output=True, text=True
+                    capture_output=True, text=True, encoding="utf-8", errors="replace"
                 ).returncode
                 if rc5 == 0:
                     print("::error::ledger control failed: a truncated transparency log still verified clean")
@@ -666,7 +666,7 @@ def cmd_selftest(root: Path) -> int:
                 ledger_path.write_bytes(b"")
                 rc5 = subprocess.run(
                     [sys.executable, str(Path(__file__).resolve()), "verify", "--root", str(work)],
-                    capture_output=True, text=True
+                    capture_output=True, text=True, encoding="utf-8", errors="replace"
                 ).returncode
                 if rc5 == 0:
                     print("::error::ledger control failed: an emptied transparency log still verified clean")

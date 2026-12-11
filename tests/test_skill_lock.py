@@ -14,7 +14,7 @@ if not TOOL.exists():
 def run(cmd, root):
     return subprocess.run(
         [sys.executable, str(TOOL), cmd, "--root", str(root)],
-        capture_output=True, text=True,
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
 
 

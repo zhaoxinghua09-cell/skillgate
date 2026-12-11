@@ -25,7 +25,7 @@ def step1_normalize_citations(doc_path: str):
     result = subprocess.run(
         [sys.executable, str(script), "check", doc_path],
         capture_output=True,
-        text=True
+        text=True, encoding="utf-8", errors="replace"
     )
 
     if result.returncode == 0:
@@ -47,7 +47,7 @@ def step2_terminology_check(doc_path: str):
     result = subprocess.run(
         [sys.executable, str(script), "check", doc_path],
         capture_output=True,
-        text=True
+        text=True, encoding="utf-8", errors="replace"
     )
 
     if result.returncode == 0:
@@ -69,7 +69,7 @@ def step3_risk_assessment():
     result = subprocess.run(
         [sys.executable, str(script), "assess", "-s", "4", "-p", "2"],
         capture_output=True,
-        text=True
+        text=True, encoding="utf-8", errors="replace"
     )
 
     print(result.stdout)
@@ -87,7 +87,7 @@ def step4_security_scan():
         [sys.executable, "skillgate.py", "scan", "."],
         cwd=str(project_root),
         capture_output=True,
-        text=True
+        text=True, encoding="utf-8", errors="replace"
     )
 
     # 提取 Trust Score

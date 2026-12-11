@@ -239,7 +239,7 @@ def scan_all_skills() -> List[Dict]:
                 [sys.executable, "skillgate.py", "scan", skill.path],
                 cwd=str(project_root),
                 capture_output=True,
-                text=True
+                text=True, encoding="utf-8", errors="replace"
             )
 
             # 提取 Trust Score
